@@ -1,7 +1,6 @@
 name: Build Client
 
 on:
-  push:
   workflow_dispatch:
 
 jobs:
@@ -20,12 +19,16 @@ jobs:
         with:
           gradle-version: '9.2.1'
 
+      - name: Extract ZIP
+        run: unzip -o SettrexyClient.zip -d client
+
       - name: Build
+        working-directory: client
         run: gradle build --no-daemon
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: SettrexyClient
-          path: build/libs/*.jar
+          path: client/build/libs/*.jar
           if-no-files-found: error
